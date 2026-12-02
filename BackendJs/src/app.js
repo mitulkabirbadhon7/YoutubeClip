@@ -1,3 +1,4 @@
+import path from 'path';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -39,6 +40,12 @@ export function createApp(corsOrigin = process.env.CORS_ORIGIN || 'http://localh
   app.use('/api/v1/health', healthRouter);
   app.use('/api/v1/users', userRouter);
   app.use('/api/v1/videos', videoRouter);
+
+  // Serve rendered clips in local storage mode (never expose public/temp)
+  if ((process.env.STORAGE_PROVIDER || 'local') === 'local') {
+    const uploadsDir = path.resolve(process.env.LOCAL_STORAGE_DIR || 'public/uploads');
+    app.use('/uploads', express.static(uploadsDir));
+  }
 
   // Catch unmatched routes as 404
   app.use((req, _res, next) => {
