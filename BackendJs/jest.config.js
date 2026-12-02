@@ -12,6 +12,9 @@ export default {
   verbose: true
 };
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
 
 =======
 >>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8

@@ -4,6 +4,10 @@ import { validateEnv } from './utils/env.js';
 import { connectDB } from './db/index.js';
 import { createApp } from './app.js';
 import { logger } from './utils/logger.js';
+<<<<<<< HEAD
+import { closeVideoQueue } from './workers/queue.js';
+=======
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
 
 async function startServer() {
   // Validate required env vars before booting
@@ -16,12 +20,22 @@ async function startServer() {
     logger.info('Server listening', { port: env.PORT, env: env.NODE_ENV });
   });
 
+<<<<<<< HEAD
+  // Gracefully close HTTP server, BullMQ queue, and DB on exit signals
+  const shutdown = async (signal) => {
+    logger.info('Shutdown signal received', { signal });
+    server.close(async () => {
+      await closeVideoQueue();
+      await mongoose.connection.close();
+      logger.info('HTTP server, queue, and MongoDB connection closed');
+=======
   // Gracefully close HTTP server and DB on exit signals
   const shutdown = async (signal) => {
     logger.info('Shutdown signal received', { signal });
     server.close(async () => {
       await mongoose.connection.close();
       logger.info('HTTP server and MongoDB connection closed');
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
       process.exit(0);
     });
   };
@@ -35,6 +49,9 @@ startServer().catch((err) => {
   process.exit(1);
 });
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
 
 =======
 >>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8

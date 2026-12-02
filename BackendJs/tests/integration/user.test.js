@@ -58,7 +58,10 @@ describe('User Auth & Profile Integration (/api/v1/users)', () => {
   it('logs in (200), fetches /me, updates /me, refreshes token, and logs out', async () => {
     await request(app).post('/api/v1/users/register').send(sampleUser);
 
+<<<<<<< HEAD
+=======
     // Login
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const loginRes = await request(app).post('/api/v1/users/login').send({
       email: sampleUser.email,
       password: sampleUser.password
@@ -70,14 +73,20 @@ describe('User Auth & Profile Integration (/api/v1/users)', () => {
 
     const { accessToken, refreshToken } = loginRes.body.data;
 
+<<<<<<< HEAD
+=======
     // GET /me
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const meRes = await request(app)
       .get('/api/v1/users/me')
       .set('Authorization', `Bearer ${accessToken}`);
     expect(meRes.statusCode).toBe(200);
     expect(meRes.body.data.user.username).toBe(sampleUser.username);
 
+<<<<<<< HEAD
+=======
     // PATCH /me
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const patchRes = await request(app)
       .patch('/api/v1/users/me')
       .set('Authorization', `Bearer ${accessToken}`)
@@ -85,7 +94,10 @@ describe('User Auth & Profile Integration (/api/v1/users)', () => {
     expect(patchRes.statusCode).toBe(200);
     expect(patchRes.body.data.user.fullName).toBe('Updated Name');
 
+<<<<<<< HEAD
+=======
     // Refresh token rotation
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const refreshRes = await request(app)
       .post('/api/v1/users/refresh-token')
       .send({ refreshToken });
@@ -93,19 +105,28 @@ describe('User Auth & Profile Integration (/api/v1/users)', () => {
     expect(refreshRes.body.data.accessToken).toBeDefined();
     expect(refreshRes.body.data.refreshToken).toBeDefined();
 
+<<<<<<< HEAD
+=======
     // Old refresh token cannot be reused after rotation
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const reuseRes = await request(app)
       .post('/api/v1/users/refresh-token')
       .send({ refreshToken });
     expect(reuseRes.statusCode).toBe(401);
 
+<<<<<<< HEAD
+=======
     // Logout using latest access token
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const logoutRes = await request(app)
       .post('/api/v1/users/logout')
       .set('Authorization', `Bearer ${refreshRes.body.data.accessToken}`);
     expect(logoutRes.statusCode).toBe(200);
 
+<<<<<<< HEAD
+=======
     // Refresh token fails after logout
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
     const afterLogoutRefresh = await request(app)
       .post('/api/v1/users/refresh-token')
       .send({ refreshToken: refreshRes.body.data.refreshToken });
