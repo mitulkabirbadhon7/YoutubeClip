@@ -14,3 +14,7 @@ export const healthCheck = asyncHandler(async (_req, res) => {
 
   return res.status(200).json(new ApiResponse(200, payload, 'Service healthy'));
 });
+<<<<<<< HEAD
+
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
