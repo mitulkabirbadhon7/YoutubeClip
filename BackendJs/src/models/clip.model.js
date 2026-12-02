@@ -91,4 +91,7 @@ clipSchema.index({ videoId: 1, viralScore: -1 });
 clipSchema.index({ owner: 1, createdAt: -1 });
 
 export const Clip = mongoose.model('Clip', clipSchema);
+<<<<<<< HEAD
 
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

@@ -27,4 +27,7 @@ export const loginSchema = z.object({
 export const updateProfileSchema = z.object({
   fullName: z.string().trim().min(1, 'Full name is required').max(80, 'Full name too long')
 });
+<<<<<<< HEAD
 
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

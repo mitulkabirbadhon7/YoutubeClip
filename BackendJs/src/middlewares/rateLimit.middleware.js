@@ -1,13 +1,33 @@
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 
 // Helper to create consistent 429 JSON rate-limit responses
 function createLimiter({ windowMs, max, message, keyGenerator }) {
+<<<<<<< HEAD
+=======
+=======
+import rateLimit from 'express-rate-limit';
+
+// Helper to create consistent 429 JSON rate-limit responses
+function createLimiter({ windowMs, max, message }) {
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
   return rateLimit({
     windowMs,
     max,
     standardHeaders: true,
     legacyHeaders: false,
+<<<<<<< HEAD
     keyGenerator,
+=======
+<<<<<<< HEAD
+    keyGenerator,
+=======
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
     handler: (_req, res) => {
       return res.status(429).json({
         statusCode: 429,
@@ -33,6 +53,10 @@ export const standardLimiter = createLimiter({
   max: 100,
   message: 'Too many requests, please slow down'
 });
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
 
 // Per-user limiter for submitting new video jobs (10 / hour)
 export const videoSubmitLimiter = createLimiter({
@@ -49,4 +73,9 @@ export const videoRetryLimiter = createLimiter({
   keyGenerator: (req) => req.user?._id?.toString() || ipKeyGenerator(req.ip),
   message: 'Hourly retry limit reached, please try again later'
 });
+<<<<<<< HEAD
 
+=======
+=======
+>>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
