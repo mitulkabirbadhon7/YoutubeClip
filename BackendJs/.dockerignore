@@ -1,0 +1,9 @@
+node_modules
+coverage
+public/temp/*
+!public/temp/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
+.env
+.env.*
+*.log

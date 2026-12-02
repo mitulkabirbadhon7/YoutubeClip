@@ -1,0 +1,75 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', 'db.adminCommand("ping")']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./BackendJs
+    restart: unless-stopped
+    ports:
+      - '8000:8000'
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/youtube_clip
+      REDIS_URL: redis://redis:6379
+      CORS_ORIGIN: http://localhost:5173
+    volumes:
+      - uploads_data:/app/public/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./BackendJs
+    restart: unless-stopped
+    command: ['node', 'src/workers/videoProcessor.js']
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/youtube_clip
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - uploads_data:/app/public/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./FrontendJs
+    restart: unless-stopped
+    ports:
+      - '5173:80'
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:
+  uploads_data:
