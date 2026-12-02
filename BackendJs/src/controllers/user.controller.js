@@ -129,7 +129,3 @@ export const updateProfile = asyncHandler(async (req, res) => {
     .status(200)
     .json(new ApiResponse(200, { user: updatedUser }, 'Profile updated successfully'));
 });
-<<<<<<< HEAD
-
-=======
->>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

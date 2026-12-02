@@ -73,7 +73,3 @@ export async function closeVideoQueue() {
     redisConnection = null;
   }
 }
-<<<<<<< HEAD
-
-=======
->>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
