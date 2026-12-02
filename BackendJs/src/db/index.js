@@ -1,0 +1,35 @@
+import mongoose from 'mongoose';
+import { DB_NAME } from '../constants.js';
+import { logger } from '../utils/logger.js';
+
+// Connect to MongoDB using Mongoose
+export async function connectDB(mongoUri) {
+  if (!mongoUri) {
+    throw new Error('MONGODB_URI is required to connect to MongoDB');
+  }
+
+  try {
+    const connectionInstance = await mongoose.connect(mongoUri, {
+      dbName: DB_NAME
+    });
+    logger.info('MongoDB connected', {
+      host: connectionInstance.connection.host,
+      name: connectionInstance.connection.name
+    });
+    return connectionInstance;
+  } catch (error) {
+    logger.error('MongoDB connection failed', { error: error.message });
+    throw error;
+  }
+}
+
+// Map Mongoose readyState number to readable status
+export function getDBStatus() {
+  const states = {
+    0: 'disconnected',
+    1: 'connected',
+    2: 'connecting',
+    3: 'disconnecting'
+  };
+  return states[mongoose.connection.readyState] || 'unknown';
+}
