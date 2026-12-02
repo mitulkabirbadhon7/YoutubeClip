@@ -7,7 +7,10 @@ import { JSON_BODY_LIMIT } from './constants.js';
 import { ApiError } from './utils/apiError.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 import healthRouter from './routes/health.routes.js';
+<<<<<<< HEAD
 import userRouter from './routes/user.routes.js';
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
 
 export function createApp(corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173') {
   const app = express();
@@ -36,7 +39,10 @@ export function createApp(corsOrigin = process.env.CORS_ORIGIN || 'http://localh
 
   // Mount API routes
   app.use('/api/v1/health', healthRouter);
+<<<<<<< HEAD
   app.use('/api/v1/users', userRouter);
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
 
   // Catch unmatched routes as 404
   app.use((req, _res, next) => {

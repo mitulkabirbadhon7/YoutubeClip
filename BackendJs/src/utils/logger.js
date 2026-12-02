@@ -53,4 +53,7 @@ export const logger = {
   warn: (message, meta) => writeLog('warn', message, meta),
   error: (message, meta) => writeLog('error', message, meta)
 };
+<<<<<<< HEAD
 
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490

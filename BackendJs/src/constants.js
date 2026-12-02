@@ -26,4 +26,7 @@ export const USER_ROLES = Object.freeze({
 export const MAX_CLIPS_PER_VIDEO = 5;
 export const DEFAULT_MONTHLY_CLIP_QUOTA = 20;
 export const JSON_BODY_LIMIT = '16kb';
+<<<<<<< HEAD
 
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490

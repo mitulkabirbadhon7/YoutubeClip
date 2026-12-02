@@ -18,4 +18,7 @@ class ApiError extends Error {
 }
 
 export { ApiError };
+<<<<<<< HEAD
 
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490

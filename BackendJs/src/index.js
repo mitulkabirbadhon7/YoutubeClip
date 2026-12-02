@@ -34,4 +34,7 @@ startServer().catch((err) => {
   logger.error('Failed to start server', { error: err.message });
   process.exit(1);
 });
+<<<<<<< HEAD
 
+=======
+>>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
