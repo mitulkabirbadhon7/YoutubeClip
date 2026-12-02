@@ -24,8 +24,8 @@ export function parseAndCanonicalizeYouTubeUrl(rawUrl) {
   }
 
   const trimmed = rawUrl.trim();
-  // Reject whitespace or shell metacharacters early
-  if (!trimmed || /[\s"'`$;|&<>\\]/.test(trimmed)) {
+  // Reject whitespace or shell metacharacters early (allow '&' for query params)
+  if (!trimmed || /[\s"'`$;|<>\\]/.test(trimmed)) {
     return null;
   }
 

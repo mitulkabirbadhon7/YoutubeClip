@@ -15,20 +15,16 @@ describe('Video & Clip Integration (/api/v1/videos)', () => {
   let userAId;
   let userBToken;
 
-  async function registerAndLogin(username, email) {
-    await request(app).post('/api/v1/users/register').send({
+  async function createTestUser(username, email) {
+    const user = await User.create({
       username,
       email,
       fullName: username,
       password: 'StrongPassword123!'
     });
-    const res = await request(app).post('/api/v1/users/login').send({
-      email,
-      password: 'StrongPassword123!'
-    });
     return {
-      token: res.body.data.accessToken,
-      userId: res.body.data.user._id
+      token: user.generateAccessToken(),
+      userId: user._id.toString()
     };
   }
 
@@ -57,11 +53,11 @@ describe('Video & Clip Integration (/api/v1/videos)', () => {
     };
     setQueueAdapter(mockQueue);
 
-    const a = await registerAndLogin('user_a', 'a@example.com');
+    const a = await createTestUser('user_a', 'a@example.com');
     userAToken = a.token;
     userAId = a.userId;
 
-    const b = await registerAndLogin('user_b', 'b@example.com');
+    const b = await createTestUser('user_b', 'b@example.com');
     userBToken = b.token;
   });
 
