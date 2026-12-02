@@ -106,7 +106,3 @@ videoSchema.index({ owner: 1, createdAt: -1 });
 videoSchema.index({ status: 1, createdAt: -1 });
 
 export const Video = mongoose.model('Video', videoSchema);
-<<<<<<< HEAD
-
-=======
->>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

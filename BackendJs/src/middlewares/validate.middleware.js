@@ -17,7 +17,3 @@ export function validate(schema, target = 'body') {
     return next();
   };
 }
-<<<<<<< HEAD
-
-=======
->>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
