@@ -30,3 +30,7 @@ describe('validate middleware', () => {
     expect(err.errors[0].field).toBe('name');
   });
 });
+<<<<<<< HEAD
+
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

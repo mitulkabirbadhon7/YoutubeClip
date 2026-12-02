@@ -2,6 +2,10 @@ import { ApiError } from '../utils/apiError.js';
 import { ApiResponse } from '../utils/apiResponse.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { parseAndCanonicalizeYouTubeUrl } from '../utils/validators.js';
+<<<<<<< HEAD
+import { deleteStoredFile } from '../utils/storage.js';
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
 import { VIDEO_STATUS } from '../constants.js';
 import { Video } from '../models/video.model.js';
 import { Clip } from '../models/clip.model.js';
@@ -194,7 +198,14 @@ export const deleteVideo = asyncHandler(async (req, res) => {
     throw new ApiError(404, 'Video not found');
   }
 
+<<<<<<< HEAD
+  // Delete stored clip files, queued job, clip docs, and video doc
+  const clips = await Clip.find({ videoId: video._id, owner: req.user._id }).select('storageKey');
+  await Promise.all(clips.map((c) => deleteStoredFile({ storageKey: c.storageKey })));
+
+=======
   // Remove queued BullMQ job if present, then cascade delete clips and video
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
   await removeVideoJob(video.bullmqJobId);
   await Clip.deleteMany({ videoId: video._id, owner: req.user._id });
   await Video.deleteOne({ _id: video._id, owner: req.user._id });
@@ -244,5 +255,10 @@ export const deleteClip = asyncHandler(async (req, res) => {
     throw new ApiError(404, 'Clip not found');
   }
 
+<<<<<<< HEAD
+  await deleteStoredFile({ storageKey: deleted.storageKey });
+
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
   return res.status(200).json(new ApiResponse(200, null, 'Clip deleted'));
 });

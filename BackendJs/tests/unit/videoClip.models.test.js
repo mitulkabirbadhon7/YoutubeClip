@@ -60,3 +60,7 @@ describe('Video & Clip Models', () => {
     ).rejects.toThrow(/endTimeSec must be greater than startTimeSec/);
   });
 });
+<<<<<<< HEAD
+
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

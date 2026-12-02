@@ -7,7 +7,11 @@ import { logger } from './utils/logger.js';
 <<<<<<< HEAD
 import { closeVideoQueue } from './workers/queue.js';
 =======
+<<<<<<< HEAD
+import { closeVideoQueue } from './workers/queue.js';
+=======
 >>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
 
 async function startServer() {
   // Validate required env vars before booting
@@ -21,6 +25,9 @@ async function startServer() {
   });
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
   // Gracefully close HTTP server, BullMQ queue, and DB on exit signals
   const shutdown = async (signal) => {
     logger.info('Shutdown signal received', { signal });
@@ -28,6 +35,8 @@ async function startServer() {
       await closeVideoQueue();
       await mongoose.connection.close();
       logger.info('HTTP server, queue, and MongoDB connection closed');
+<<<<<<< HEAD
+=======
 =======
   // Gracefully close HTTP server and DB on exit signals
   const shutdown = async (signal) => {
@@ -36,6 +45,7 @@ async function startServer() {
       await mongoose.connection.close();
       logger.info('HTTP server and MongoDB connection closed');
 >>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
       process.exit(0);
     });
   };
@@ -49,9 +59,13 @@ startServer().catch((err) => {
   process.exit(1);
 });
 <<<<<<< HEAD
+
+=======
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
 
 =======
 >>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
 >>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278

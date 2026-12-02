@@ -13,9 +13,14 @@ import videoRouter from './routes/video.routes.js';
 =======
 <<<<<<< HEAD
 import userRouter from './routes/user.routes.js';
+import videoRouter from './routes/video.routes.js';
+=======
+<<<<<<< HEAD
+import userRouter from './routes/user.routes.js';
 =======
 >>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
 >>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
 
 export function createApp(corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173') {
   const app = express();
@@ -50,9 +55,14 @@ export function createApp(corsOrigin = process.env.CORS_ORIGIN || 'http://localh
 =======
 <<<<<<< HEAD
   app.use('/api/v1/users', userRouter);
+  app.use('/api/v1/videos', videoRouter);
+=======
+<<<<<<< HEAD
+  app.use('/api/v1/users', userRouter);
 =======
 >>>>>>> fbe5a6d1946c5ae8a268c84e6e3063db22227490
 >>>>>>> ce2bdbf6811e55718d3f7b2015a794268edd78c8
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
 
   // Catch unmatched routes as 404
   app.use((req, _res, next) => {
@@ -66,3 +76,7 @@ export function createApp(corsOrigin = process.env.CORS_ORIGIN || 'http://localh
 }
 
 export const app = createApp();
+<<<<<<< HEAD
+
+=======
+>>>>>>> 09d97b50a3f880920d26a49fc320d8d13f837278
