@@ -1,0 +1,90 @@
+/* Editorial daylight gallery design tokens (inspired by MotionSites clean light systems) */
+:root {
+  /* Surface & Canvas */
+  --bg-canvas: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ededf0;
+  --bg-video: #111113;
+
+  /* Ink & Typography */
+  --ink-primary: #141416;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --ink-on-accent: #ffffff;
+
+  /* Borders */
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Restrained Studio Accent (Signal Vermilion — no generic AI purple gradients) */
+  --accent-primary: #e11d48;
+  --accent-hover: #be123c;
+  --accent-soft: #fff1f2;
+
+  /* Semantic Status */
+  --status-success: #15803d;
+  --status-success-bg: #f0fdf4;
+  --status-warning: #b45309;
+  --status-warning-bg: #fffbeb;
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fef2f2;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Shadows (minimal lift) */
+  --shadow-card: 0 1px 2px rgba(20, 20, 22, 0.04);
+  --shadow-hover: 0 6px 20px rgba(20, 20, 22, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Honor reduced motion globally for CSS transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
