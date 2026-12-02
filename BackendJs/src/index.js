@@ -1,0 +1,38 @@
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import { validateEnv } from './utils/env.js';
+import { connectDB } from './db/index.js';
+import { createApp } from './app.js';
+import { logger } from './utils/logger.js';
+import { closeVideoQueue } from './workers/queue.js';
+
+async function startServer() {
+  // Validate required env vars before booting
+  const env = validateEnv(process.env);
+  await connectDB(env.MONGODB_URI);
+
+  // Start Express HTTP server
+  const app = createApp(env.CORS_ORIGIN);
+  const server = app.listen(env.PORT, () => {
+    logger.info('Server listening', { port: env.PORT, env: env.NODE_ENV });
+  });
+
+  // Gracefully close HTTP server, BullMQ queue, and DB on exit signals
+  const shutdown = async (signal) => {
+    logger.info('Shutdown signal received', { signal });
+    server.close(async () => {
+      await closeVideoQueue();
+      await mongoose.connection.close();
+      logger.info('HTTP server, queue, and MongoDB connection closed');
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+}
+
+startServer().catch((err) => {
+  logger.error('Failed to start server', { error: err.message });
+  process.exit(1);
+});
