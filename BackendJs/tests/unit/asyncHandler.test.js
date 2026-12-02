@@ -1,0 +1,28 @@
+import { jest } from '@jest/globals';
+import { asyncHandler } from '../../src/utils/asyncHandler.js';
+
+describe('asyncHandler', () => {
+  it('executes resolved async handler without calling next with error', async () => {
+    const handler = jest.fn().mockResolvedValue('ok');
+    const wrapped = asyncHandler(handler);
+    const req = {};
+    const res = {};
+    const next = jest.fn();
+
+    await wrapped(req, res, next);
+
+    expect(handler).toHaveBeenCalledWith(req, res, next);
+    expect(next).not.toHaveBeenCalled();
+  });
+
+  it('forwards rejected promise errors to next(err)', async () => {
+    const boom = new Error('Async failure');
+    const handler = jest.fn().mockRejectedValue(boom);
+    const wrapped = asyncHandler(handler);
+    const next = jest.fn();
+
+    await wrapped({}, {}, next);
+
+    expect(next).toHaveBeenCalledWith(boom);
+  });
+});
